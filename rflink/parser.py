@@ -344,9 +344,9 @@ def encode_packet(packet: PacketType) -> str:
     elif packet["protocol"] == "rfudebug":
         return "10;RFUDEBUG=%s;" % packet["command"]
     elif packet["protocol"] == "qrfdebug":
-        return "10;QRFDEBUG=%s;" % packet["command"]
-    else:
         return SWITCH_COMMAND_TEMPLATE.format(node=PacketHeader.master.value, **packet)
+    else:
+        return "10;QRFDEBUG=%s;" % packet["command"]
 
 
 # create lookup table of not easy to reverse protocol names
