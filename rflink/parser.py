@@ -250,7 +250,7 @@ def valid_packet(packet: str) -> bool:
     >>> valid_packet('20;00;N20;00;Nodo RadioFrequencyLink - RFLink Gateway V1.1 - R45')
     False
     """
-    return bool(packet_header_re.match(packet))
+    return packet_header_re.match(packet) is not None
 
 
 def decode_packet(packet: str) -> PacketType:
