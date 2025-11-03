@@ -410,8 +410,6 @@ def serialize_packet_id(packet: PacketType) -> str:
     ... })
     'alectov4_000080_0'
     """
-    # translate protocol into something reversible
-    protocol = protocol_translations[packet["protocol"]]
 
     if protocol == UNKNOWN:
         protocol = "rflink"
