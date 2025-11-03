@@ -195,10 +195,11 @@ BFORECAST_LOOKUP = {
 
 def signed_to_float(hex: str) -> float:
     """Convert signed hexadecimal to floating value."""
-    if int(hex, 16) & 0x8000:
-        return -(int(hex, 16) & 0x7FFF) / 10
-    else:
-        return int(hex, 16) / 10
+    value = int(hex, 16)
+    # Handle signed 16-bit value (two's complement)
+    if value > 0x7FFF:
+        value = value - 0x10000
+    return value / 10.0
 
 
 VALUE_TRANSLATION = cast(
