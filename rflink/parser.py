@@ -489,15 +489,8 @@ def packet_events(packet: PacketType) -> Generator[PacketType, None, None]:
     ... }))
     >>> assert {'id': 'newkaku_000001_01', 'command': 'on'} in y
     """
-    field_abbrev = {
-        v: k
-        for k, v in sorted(
-            PACKET_FIELDS.items(), key=lambda x: (x[1], x[0]), reverse=True
-        )
-    }
 
     packet_id = serialize_packet_id(packet)
-    events = {f: v for f, v in packet.items() if f in field_abbrev}
     if "command" in events or "version" in events:
         # switch events only have one event in each packet
         yield dict(id=packet_id, **events)
