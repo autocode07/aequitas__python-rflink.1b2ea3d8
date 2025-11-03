@@ -499,9 +499,6 @@ def packet_events(packet: PacketType) -> Generator[PacketType, None, None]:
     packet_id = serialize_packet_id(packet)
     events = {f: v for f, v in packet.items() if f in field_abbrev}
     if "command" in events or "version" in events:
-        # switch events only have one event in each packet
-        yield dict(id=packet_id, **events)
-    else:
         if packet_id == "debug":
             yield {
                 "id": "raw",
@@ -527,3 +524,6 @@ def packet_events(packet: PacketType) -> Generator[PacketType, None, None]:
                     "value": round(time.time()),
                     "unit": "s",
                 }
+    else:
+        # switch events only have one event in each packet
+        yield dict(id=packet_id, **events)
